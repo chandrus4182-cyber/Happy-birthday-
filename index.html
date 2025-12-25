@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday My Love ❤️</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- 10. PWA Meta Tags -->
+    <meta name="theme-color" content="#ff9a9e">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+    <!-- 8. SOFT LOADING SCREEN -->
+    <div id="loadingScreen">
+        <div class="heart-loader">❤️</div>
+        <p>Loading love...</p>
+    </div>
+
+    <!-- 8. AMBIENT BLOBS -->
+    <div class="ambient-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- 7. PASSWORD SCREEN -->
+    <div id="passwordScreen">
+        <h2 style="color: white; font-family: var(--font-heading); font-size: 3rem;">Enter our special word 💖</h2>
+        <p class="password-hint"></p>
+        <div class="login-box">
+            <input type="password" id="passwordInput" class="password-input" placeholder="Secret Password...">
+            <button id="loginBtn" class="btn-surprise" style="margin-top: 20px;">Enter ❤️</button>
+            <p id="loginError" style="color: yellow; display: none; margin-top: 10px;">Incorrect! Try again 😢</p>
+        </div>
+    </div>
+
+    <!-- 3. SCROLL PROGRESS BAR -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- 1. RAIN ANIMATION CONTAINER -->
+    <div class="rain-container" id="rainContainer"></div>
+
+    <!-- 2. THEME TOGGLE -->
+    <button class="theme-toggle" id="themeToggle">🌙</button>
+
+    <!-- Floating Background Hearts (CSS Animation) -->
+    <div class="circles">
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+    </div>
+
+    <!-- Music Control FAB -->
+    <div class="music-control" id="musicBtn">
+        <span id="musicIcon">🎵</span>
+    </div>
+    <audio id="bgMusic" loop>
+        <source src="assets/Vaa Senthaazhini-320kbps.mp3" type="audio/mp3">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- Main Container -->
+    <div class="container">
+
+        <!-- 1. HERO SECTION -->
+        <header class="hero" id="hero">
+            <div class="hero-content">
+                <div class="profile-img-container">
+                    <!-- Replace 'photos/hero.jpg' with her actual photo -->
+                    <img src="assets/profile_photo.HEIC" alt="Birthday Girl" class="profile-img" onerror="this.src='https://placehold.co/200x200/ffb6c1/ffffff?text=My+Love'">
+                    <div class="glow-ring"></div>
+                </div>
+                <h1 class="title">Happy Birthday <br> <span class="highlight">My Love ❤️</span></h1>
+                <p class="subtitle">You are my forever and always</p>
+                <div class="scroll-indicator">
+                    <span>↓</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- 5. LOVE COUNTER -->
+        <section class="section">
+            <div class="love-counter">
+                <h3>Loving You Since... ⏳</h3>
+                <!-- Set Start Date in Script -->
+                <div class="counter-timer" id="loveCounter">
+                    <div class="time-unit"><span id="days">0</span><span>Days</span></div>
+                    <div class="time-unit"><span id="hours">00</span><span>Hrs</span></div>
+                    <div class="time-unit"><span id="minutes">00</span><span>Mins</span></div>
+                    <div class="time-unit"><span id="seconds">00</span><span>Secs</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 14. MINI LOVE STATS (MINIMAL) -->
+        <section class="section stats-minimal-section">
+            <div class="stats-minimal">
+                <span>Together for <b id="statDays">536</b> days</span> • 
+                <span><b id="statPhotos">4000+</b> Memories</span> • 
+                <span>Endless Love</span>
+            </div>
+        </section>
+
+        <!-- 5. LOVE LETTER FLOW (Elegant) -->
+        <section class="section letter-section">
+            <div class="glass-card letter-card" id="letterContainer">
+                <div class="letter-header">My Dearest Love,</div>
+                <div class="letter-body" id="letterBody">
+                    <!-- Letter paragraphs will fade in here -->
+                    <div class="typing-indicator hidden" id="typingIndicator">
+                        <span>•</span><span>•</span><span>•</span>
+                    </div>
+                </div>
+                <div class="letter-footer">Forever Yours</div>
+            </div>
+        </section>
+
+        <!-- 6. QUOTES CAROUSEL -->
+        <section class="section">
+            <div class="quotes-carousel" id="quotesCarousel">
+                <div class="quote-item active">"In all the world, there is no heart for me like yours."</div>
+                <div class="quote-item">"I look at you and see the rest of my life in front of my eyes."</div>
+                <div class="quote-item">"You are my today and all of my tomorrows."</div>
+            </div>
+        </section>
+
+        <!-- 4. VOICE MESSAGE -->
+        <section class="section voice-section">
+            <button class="btn-voice" id="voiceBtn">
+                🎤 Play My Voice ❤️
+            </button>
+            <audio id="voiceMessage">
+                <!-- Add voice.mp3 to folder -->
+                <source src="voice.mp3" type="audio/mp3">
+            </audio>
+        </section>
+
+        <!-- 4. PHOTO GALLERY -->
+        <section class="section gallery-section">
+            <h2>Our Beautiful Memories 📸</h2>
+            <div class="gallery-grid">
+                <!-- Placeholders: Add 4-6 photos in photos/ folder named photo1.jpg, photo2.jpg, etc. -->
+                <div class="gallery-item">
+                    <img src="assets/mem 1.HEIC" alt="Memory 1" loading="lazy">
+                    <div class="overlay">❤️</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/mem 2.JPG" alt="Memory 2" loading="lazy">
+                    <div class="overlay">🥰</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="assets\mem 3.JPG" alt="Memory 3" loading="lazy">
+                    <div class="overlay">💖</div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 5. MEMORY TIMELINE -->
+        <section class="section timeline-section">
+            <h2>Our Journey Together 🕰️</h2>
+            <div class="timeline">
+                <div class="timeline-item left">
+                    <div class="content">
+                        <h3>✨ The Day We Met</h3>
+                        <p>The moment my life changed forever.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="content">
+                        <h3>💖 First Smile Together</h3>
+                        <p>A smile that lights up my world.</p>
+                    </div>
+                </div>
+                <div class="timeline-item left">
+                    <div class="content">
+                        <h3>🌍 Endless Memories</h3>
+                        <p>Every day is an adventure with you.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. MEMORY MAP -->
+        <section class="section map-section">
+            <h2>Our Love Map 🗺️</h2>
+            <div class="map-container">
+                <!-- Pins with Data Attributes -->
+                <div class="map-point" style="top: 40%; left: 30%;" 
+                     data-title="First Date ☕" 
+                     data-message="I remember how nervous I was, but your smile calmed everything." 
+                     data-image="assets\WhatsApp Image 2025-12-25 at 11.04.27 PM.jpeg">
+                    <div class="map-tooltip">First Date ☕</div>
+                </div>
+                
+                <div class="map-point" style="top: 60%; left: 70%;" 
+                     data-title="First Kiss 💋" 
+                     data-message="A moment that felt like time stopped forever." 
+                     data-image="assets/first_kiss.jpg">
+                    <div class="map-tooltip">First Kiss 💋</div>
+                </div>
+                
+                <div class="map-point" style="top: 20%; left: 50%;" 
+                     data-title="Our Trip ✈️" 
+                     data-message="Exploring the world is better when I'm with you." 
+                     data-image="assets/1st trip.jpg  ">
+                    <div class="map-tooltip">Our Trip ✈️</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. PHOTO STORY MODE -->
+        <section class="section story-section">
+            <h2>Our Story in Photos 📖</h2>
+            <div class="story-container">
+                <div class="story-card">
+                    <img src="photos/story1.jpg" onerror="this.src='https://placehold.co/300x450/ff9a9e/fff?text=Start'" alt="Story 1">
+                    <div class="story-caption">
+                        <span class="story-date">July 08, 2024</span>
+                        The beginning of something beautiful.
+                    </div>
+                </div>
+                <div class="story-card">
+                    <img src="assets\1st val.HEIC" onerror="this.src='https://placehold.co/300x450/fad0c4/fff?text=Adventure'" alt="Story 2">
+                    <div class="story-caption">
+                        <span class="story-date">Feb 14, 2024</span>
+                        Our first Valentine's Day.
+                    </div>
+                </div>
+                <div class="story-card">
+                    <img src="assets/1st anniv.HEIC" alt="Story 2">
+                    <div class="story-caption">
+                        <span class="story-date">July 08, 2024</span>
+                        Our first Anniversary 🥰.
+                    </div>
+                </div>
+                <div class="story-card">
+                    <img src="assets/till now.JPG" onerror="this.src='https://placehold.co/300x450/a18cd1/fff?text=Forever'" alt="Story 3">
+                    <div class="story-caption">
+                        <span class="story-date">Today</span>
+                        Celebrting you, my love.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. SURPRISE SECTION -->
+        <section class="section surprise-section">
+            <div class="glass-card center">
+                <h2>One Last Thing...</h2>
+                <p>I have a little surprise for you.</p>
+                <button class="btn-surprise" id="surpriseBtn">🎁 Click for a Surprise</button>
+            </div>
+        </section>
+
+        <!-- 8. FOOTER -->
+        <footer>
+            <p>Made with ❤️ just for you</p>
+            <!-- 11. SHARE BUTTON -->
+            <br>
+            <button class="share-btn" id="shareBtn">
+                💬 Share this moment
+            </button>
+        </footer>
+
+    </div>
+
+    <!-- MODAL & FIREWORKS -->
+    <div id="surpriseModal" class="modal">
+        <div class="modal-content glass-card">
+            <span class="close-btn">&times;</span>
+            <h2 class="modal-title">Happy Birthday!</h2>
+            <p class="modal-text">I love you more than words can say ❤️</p>
+            <p class="modal-subtext">Here's to a lifetime of happiness together!</p>
+        </div>
+    </div>
+
+    <canvas id="fireworksCanvas"></canvas>
+
+
+    <!-- 4. LIGHTBOX -->
+    <div id="lightbox" class="lightbox">
+        <span class="lightbox-close">&times;</span>
+        <img class="lightbox-content" id="lightboxImg">
+        <div class="lightbox-caption"></div>
+    </div>
+
+    <!-- 12. & 6. SETTINGS MODAL (Theme & Accessibility) -->
+    <button id="settingsBtn" class="floating-settings-btn">⚙️</button>
+    <div id="settingsModal" class="settings-modal glass-card">
+        <h3>Customize Experience ✨</h3>
+        
+        <div class="setting-group">
+            <label>Mood Theme 🎨</label>
+            <div class="color-picker">
+                <!-- Rose -->
+                <div class="color-circle" style="background: #ffb7b2;" data-color="#ffb7b2" title="Rose"></div>
+                <!-- Lavender -->
+                <div class="color-circle" style="background: #e0c3fc;" data-color="#e0c3fc" title="Lavender"></div>
+                <!-- Peach -->
+                <div class="color-circle" style="background: #ffdac1;" data-color="#ffdac1" title="Peach"></div>
+            </div>
+        </div>
+
+        <div class="setting-group">
+            <label>
+                <input type="checkbox" id="motionToggle"> Reduce Motion
+            </label>
+        </div>
+        
+        <button id="closeSettings" class="btn-sm">Close</button>
+    </div>
+    <!-- MAP MEMORY POPUP MODAL -->
+    <div id="mapModal" class="modal map-modal">
+        <div class="map-modal-content glass-card">
+            <span class="close-map-btn">&times;</span>
+            <img id="mapModalImg" src="" alt="Memory" class="map-modal-img" onerror="this.src='https://placehold.co/600x400/ffe4e1/ff69b4?text=Our+Memory'">
+            <h3 id="mapModalTitle">Memory Title</h3>
+            <p id="mapModalText">Memory Description</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // 13. OFFLINE SUPPORT (Service Worker)
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(reg => console.log('Service Worker Registered'))
+                    .catch(err => console.log('Service Worker Error', err));
+            });
+        }
+    </script>
+</body>
+</html>
